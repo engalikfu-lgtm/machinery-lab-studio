@@ -1,0 +1,114 @@
+{
+  "name": "machinery-lab-studio",
+  "productName": "Machinery Lab Studio",
+  "version": "2.0.0",
+  "description": "Design, animate and analyse planar mechanisms: linkages, gears, dynamics, stress and engineering reports.",
+  "author": "V (engalikfu-lgtm)",
+  "license": "MIT",
+  "homepage": "https://github.com/engalikfu-lgtm/machinery-lab-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engalikfu-lgtm/machinery-lab-studio.git"
+  },
+  "main": "electron/main.js",
+  "keywords": [
+    "mechanisms",
+    "kinematics",
+    "dynamics",
+    "linkage",
+    "four-bar",
+    "gears",
+    "mechanical-engineering",
+    "education",
+    "electron"
+  ],
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "start": "npm run vendor && electron .",
+    "serve": "npm run vendor && node scripts/serve.mjs",
+    "test": "node tests/engine.test.mjs && node tests/library.test.mjs && node tests/campaign.mjs",
+    "dist:win": "npm run vendor && electron-builder --win --x64",
+    "dist:mac": "npm run vendor && electron-builder --mac",
+    "dist:linux": "npm run vendor && electron-builder --linux",
+    "pages": "npm run vendor && node scripts/pages.mjs",
+    "smoke": "npm run vendor && node -e \"process.env.MLAB_SMOKE='smoke-output';require('child_process').spawnSync(require('electron'),['.'],{stdio:'inherit',env:process.env})\""
+  },
+  "devDependencies": {
+    "@fontsource/archivo": "^5.1.0",
+    "@fontsource/ibm-plex-mono": "^5.1.0",
+    "@fontsource/ibm-plex-sans": "^5.1.0",
+    "@fontsource/source-serif-4": "^5.1.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "katex": "0.16.11",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "io.github.engalikfu-lgtm.machinerylab",
+    "productName": "Machinery Lab Studio",
+    "copyright": "Copyright \u00a9 2026 V (engalikfu-lgtm)",
+    "files": [
+      "electron/**",
+      "app/**",
+      "package.json",
+      "!app/**/*.map"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build",
+      "app": "."
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Machinery Lab Studio",
+      "artifactName": "Machinery-Lab-Studio-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Machinery-Lab-Studio-${version}-portable.exe"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "engalikfu-lgtm",
+        "repo": "machinery-lab-studio"
+      }
+    ],
+    "afterPack": "scripts/after-pack.cjs"
+  }
+}

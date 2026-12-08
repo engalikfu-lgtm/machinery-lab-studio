@@ -1,0 +1,10 @@
+node_modules/
+release/
+dist/
+_site/
+app/vendor/
+smoke-output/
+*.log
+.DS_Store
+Thumbs.db
+tests/campaign-results.json
