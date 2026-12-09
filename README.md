@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/engalikfu-lgtm/machinery-lab-studio?label=download&color=c8ff00&labelColor=111111"></a>
+  <a href="https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/engalikfu-lgtm/machinery-lab-studio?label=download&color=B45309&labelColor=29231E"></a>
   <a href="https://github.com/engalikfu-lgtm/machinery-lab-studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/engalikfu-lgtm/machinery-lab-studio/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2563eb?labelColor=111111"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-ffd600?labelColor=111111">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2F5D86?labelColor=29231E"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-7A6E62?labelColor=29231E">
 </p>
 
 <p align="center">
