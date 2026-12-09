@@ -3,7 +3,13 @@
 // in the browser, and asks where to save every download.
 const { app, BrowserWindow, Menu, net, protocol, shell, dialog } = require('electron');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const fs = require('fs');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.wasm': 'application/wasm',
+};
 
 const APP_DIR = path.join(__dirname, '..', 'app');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
@@ -15,7 +21,7 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 980, minHeight: 640,
     title: 'Machinery Lab Studio', backgroundColor: '#EAE2D2', show: false,
-    icon: path.join(__dirname, '..', 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
+    icon: path.join(APP_DIR, 'icon.png'),
     webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false },
   });
   win.once('ready-to-show', () => win.show());
@@ -24,13 +30,13 @@ function createWindow() {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
   win.webContents.session.on('will-download', (_e, item) => {
+    if (process.env.MLAB_SMOKE) { item.setSavePath(path.join(process.env.MLAB_SMOKE, item.getFilename())); return; }
     item.setSaveDialogOptions({ title: 'Save from Machinery Lab Studio', defaultPath: path.join(app.getPath('documents'), item.getFilename()) });
   });
 }
 
 // npm run smoke: load the app, open an example and its report, save screenshots, report console errors
 function smoke(w, outDir) {
-  const fs = require('fs');
   const errors = [];
   w.webContents.on('console-message', (_e, level, msg) => { if (level >= 3) errors.push(msg); });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,8 +49,12 @@ function smoke(w, outDir) {
     await w.webContents.executeJavaScript("window.mechStudio.report()");
     await wait(3500); await shot('3-report.png');
     const katex = await w.webContents.executeJavaScript("document.querySelectorAll('.katex').length");
-    console.log(JSON.stringify({ katex, errors }));
-    app.exit(errors.length ? 1 : 0);
+    // in-app downloads: the report's "Download report" button must produce a file
+    await w.webContents.executeJavaScript("document.getElementById('rvPrint').click()");
+    await wait(2500);
+    const saved = fs.readdirSync(outDir).filter((f) => !f.endsWith('.png'));
+    console.log(JSON.stringify({ katex, saved, errors }));
+    app.exit(errors.length || !saved.length ? 1 : 0);
   });
 }
 
@@ -66,12 +76,19 @@ function menu() {
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => {
-  protocol.handle('app', (req) => {
+  // Read files straight from disk (or from app.asar in a packaged build: Electron's fs reads inside it).
+  // Avoids net.fetch(file://…), which is not reliable for paths inside an asar archive.
+  protocol.handle('app', async (req) => {
     const { pathname } = new URL(req.url);
     const rel = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
     const file = path.normalize(path.join(APP_DIR, rel));
-    if (!file.startsWith(APP_DIR)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
+    if (file !== APP_DIR && !file.startsWith(APP_DIR + path.sep)) return new Response('Not found', { status: 404 });
+    try {
+      const body = await fs.promises.readFile(file);
+      return new Response(body, { status: 200, headers: { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' } });
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
   });
   menu();
   createWindow();

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 (December 2026)
+- New logo: lime and cobalt links on a yellow pivot, in the app header, favicon, window, taskbar and exe icons, and the README.
+- Desktop app reads its files with `fs` inside `app.asar` (no `net.fetch(file://)`), with explicit content types.
+- Windows: a `.zip` build that starts instantly beside the installer and the portable exe; the portable exe shows a splash screen while it unpacks; maximum compression.
+- The smoke test now also checks that in-app downloads (the report) are saved.
+- README: what to do when a browser, SmartScreen or Defender blocks the unsigned Windows build.
+
 ## 2.0.0 — Studio (December 2026)
 - New look: Warm Ivory and Neo-Brutalist themes, drawn by one 2D renderer for the board, thumbnails, report figures and videos.
 - Welcome screen and a project flow board: Design → Motion → Dynamics → Engineering report.

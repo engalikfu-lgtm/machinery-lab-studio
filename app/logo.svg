@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 108 108" width="1024" height="1024">
+  <!-- Machinery Lab Studio mark: paper tile, ink border, hard shadow; lime + cobalt links on a yellow top pivot -->
+  <rect x="4.5" y="4.5" width="100" height="100" rx="10" fill="#111111"/>
+  <rect x="1.8" y="1.8" width="96.4" height="96.4" rx="8.5" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/>
+  <g stroke-linecap="round">
+    <line x1="46.4" y1="25" x2="23.3" y2="77.8" stroke="#111111" stroke-width="19"/>
+    <line x1="46.4" y1="25" x2="23.3" y2="77.8" stroke="#C8FF00" stroke-width="11.5"/>
+    <line x1="46.4" y1="25" x2="77.1" y2="73.4" stroke="#111111" stroke-width="19"/>
+    <line x1="46.4" y1="25" x2="77.1" y2="73.4" stroke="#2563EB" stroke-width="11.5"/>
+  </g>
+  <g stroke="#111111" stroke-width="3.6">
+    <circle cx="46.4" cy="25" r="8.6" fill="#FFD600"/>
+    <circle cx="23.3" cy="77.8" r="8.6" fill="#FFFFFF"/>
+    <circle cx="77.1" cy="73.4" r="8.6" fill="#FFFFFF"/>
+  </g>
+</svg>

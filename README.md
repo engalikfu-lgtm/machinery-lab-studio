@@ -26,12 +26,20 @@
 
 | | |
 |---|---|
-| **Windows installer** | `Machinery-Lab-Studio-Setup-2.0.0.exe` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
-| **Windows portable** | `Machinery-Lab-Studio-2.0.0-portable.exe` — no install, just run it |
+| **Windows installer** | `Machinery-Lab-Studio-Setup-2.0.1.exe` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
+| **Windows, no install** | `Machinery-Lab-Studio-2.0.1-win-x64.zip` — unzip and run `Machinery Lab Studio.exe` (starts instantly) |
+| **Windows portable** | `Machinery-Lab-Studio-2.0.1-portable.exe` — a single file; it unpacks itself for a few seconds on each start |
 | **macOS / Linux** | `.dmg` / `.AppImage` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
 | **Web** | [engalikfu-lgtm.github.io/machinery-lab-studio](https://engalikfu-lgtm.github.io/machinery-lab-studio/) — runs in any modern browser |
 
-> The Windows builds are not code-signed, so SmartScreen may say *“Windows protected your PC”*. Click **More info → Run anyway**.
+### If Windows blocks the download or the app
+The Windows builds are not code-signed (a certificate costs money every year), so Windows and browsers treat them as unknown:
+
+- **Browser says the file “isn't commonly downloaded” or “may be dangerous”** — in Edge open *Downloads → ⋯ → Keep → Show more → Keep anyway*; in Chrome open *Downloads* and choose *Keep*.
+- **“Windows protected your PC”** — click **More info → Run anyway**.
+- **Defender removes the file or reports a threat** — unsigned Electron apps sometimes trigger a false positive. Prefer the `.zip`, check the file against `SHA256SUMS.txt` on the Release page, and restore it from *Windows Security → Protection history* if you trust it.
+- **The portable `.exe` seems to do nothing** — it unpacks itself first (a splash screen shows while it does); give it 10–20 seconds, or use the `.zip`.
+- **Downloaded from a ZIP and it will not start** — right-click the `.zip` → *Properties* → tick **Unblock** before extracting, and extract the whole folder (do not run the exe from inside the zip).
 
 ## What it does
 
@@ -105,7 +113,7 @@ npm run dist:mac     # macOS .dmg
 npm run dist:linux   # Linux .AppImage
 ```
 
-Pushing a tag such as `v2.0.0` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds all three platforms on GitHub’s runners and attaches them to a Release. Pushing to `main` publishes the web version with GitHub Pages ([`pages.yml`](.github/workflows/pages.yml)) — enable it once under *Settings → Pages → Source: GitHub Actions*.
+Pushing a tag such as `v2.0.1` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds all three platforms on GitHub’s runners and attaches them to a Release. Pushing to `main` publishes the web version with GitHub Pages ([`pages.yml`](.github/workflows/pages.yml)) — enable it once under *Settings → Pages → Source: GitHub Actions*.
 
 ## Project structure
 

@@ -38,6 +38,7 @@ jobs:
           name: release-${{ matrix.os }}
           path: |
             release/*.exe
+            release/*.zip
             release/*.dmg
             release/*.AppImage
           if-no-files-found: ignore
