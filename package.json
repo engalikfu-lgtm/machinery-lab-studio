@@ -1,7 +1,7 @@
 {
   "name": "machinery-lab-studio",
   "productName": "Machinery Lab Studio",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Design, animate and analyse planar mechanisms: linkages, gears, dynamics, stress and engineering reports.",
   "author": "V (engalikfu-lgtm)",
   "license": "MIT",
@@ -47,7 +47,7 @@
   "build": {
     "appId": "io.github.engalikfu-lgtm.machinerylab",
     "productName": "Machinery Lab Studio",
-    "copyright": "Copyright © 2026 V (engalikfu-lgtm)",
+    "copyright": "Copyright \u00a9 2026 V (engalikfu-lgtm)",
     "files": [
       "electron/**",
       "app/**",

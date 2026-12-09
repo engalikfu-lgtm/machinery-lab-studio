@@ -1935,16 +1935,19 @@ function videoScene(o) {
     const pos = (id) => { const kk = sys.idx.get(id); return kk === undefined ? null : [P[2 * kk], P[2 * kk + 1]]; };
     const vectors = [];
     if (o.vectors) for (const id of S.model.view.vectors || []) { const kk = sys.idx.get(id); if (kk === undefined) continue; const vx = fr.V[2 * kk], vy = fr.V[2 * kk + 1]; vectors.push({ x: P[2 * kk], y: P[2 * kk + 1], dx: vx, dy: vy, len: (Math.hypot(vx, vy) / vs) * L, color: 'vel' }); }
-    drawScene(g, { model: S.model, pos, traces, vectors }, cam, THEMES.brutal, { grid: false, W, H, k });
+    // the clip follows the app's current theme (Warm Ivory by default)
+    const th = THEMES[themeId()], brutal = th.id === 'brutal';
+    drawScene(g, { model: S.model, pos, traces, vectors }, cam, th, { grid: false, W, H, k });
     if (o.labels) {
-      g.font = `700 ${Math.round(13 * k)}px "IBM Plex Mono", monospace`; g.textBaseline = 'middle';
+      g.font = brutal ? `700 ${Math.round(13 * k)}px "IBM Plex Mono", monospace` : `italic 600 ${Math.round(14 * k)}px "Source Serif 4", Georgia, serif`; g.textBaseline = 'middle';
       for (const p of S.model.points) {
         if (!S.model.links.some((l) => l.points.includes(p.id)) && !p.fixed) continue;
         const q = pos(p.id); if (!q) continue;
-        const x = cam.X(q[0]) + 14 * k, y = cam.Y(q[1]) - 16 * k, tw = g.measureText(p.name).width + 10 * k, th = 20 * k;
-        g.fillStyle = '#111'; g.fillRect(x + 2.5 * k, y - th / 2 + 2.5 * k, tw, th);
-        g.fillStyle = '#FFFDF5'; g.fillRect(x, y - th / 2, tw, th); g.strokeStyle = '#111'; g.lineWidth = 1.6 * k; g.strokeRect(x, y - th / 2, tw, th);
-        g.fillStyle = '#111'; g.fillText(p.name, x + 5 * k, y + 0.5);
+        const x = cam.X(q[0]) + 14 * k, y = cam.Y(q[1]) - 16 * k, tw = g.measureText(p.name).width + 10 * k, lh = 20 * k;
+        if (brutal) { g.fillStyle = '#111'; g.fillRect(x + 2.5 * k, y - lh / 2 + 2.5 * k, tw, lh); }
+        g.fillStyle = brutal ? '#FFFDF5' : 'rgba(251,248,241,0.94)'; g.fillRect(x, y - lh / 2, tw, lh);
+        g.strokeStyle = brutal ? '#111' : '#D6CBB7'; g.lineWidth = (brutal ? 1.6 : 1) * k; g.strokeRect(x, y - lh / 2, tw, lh);
+        g.fillStyle = th.ink; g.fillText(p.name, x + 5 * k, y + 0.5);
       }
     }
   };
@@ -1964,7 +1967,7 @@ async function openVideoExport() {
   const form = el('div', { class: 'vx-form' });
   const info = el('p', { class: 'note' });
   const bar = el('div', { class: 'vx-prog', hidden: true }, el('i'));
-  body.append(el('div', { class: 'vx-prev' }, pv, el('div', { class: 'vx-tag' }, 'Neo-Brutalist · transparent background')), el('div', {}, form, info, bar));
+  body.append(el('div', { class: 'vx-prev' }, pv, el('div', { class: 'vx-tag' }, `${THEMES[themeId()].label} · transparent background`)), el('div', {}, form, info, bar));
   const opt = (id, label, val, opts) => `<div class="fld"><label for="${id}">${label}</label><select id="${id}">${opts.map(([v, t, dis]) => `<option value="${v}" ${String(v) === String(val) ? 'selected' : ''} ${dis ? 'disabled' : ''}>${t}</option>`).join('')}</select></div>`;
   form.innerHTML = opt('vxRes', 'Resolution', o.res, [['1280x720', '1280 × 720 (HD)'], ['1920x1080', '1920 × 1080 (Full HD)'], ['1080x1080', '1080 × 1080 (square)'], ['1080x1920', '1080 × 1920 (vertical)']])
     + opt('vxFps', 'Frame rate', o.fps, [[24, '24 fps'], [30, '30 fps'], [60, '60 fps']])

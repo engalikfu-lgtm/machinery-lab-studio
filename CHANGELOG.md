@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2 (December 2026)
+
+One look across the app, the downloads and the GitHub page: Warm Ivory.
+
+- New ivory logo: the A-mark in copper and slate on paper, with a gold apex pin. Used for the app header, window icon, Windows .ico, macOS and Linux icons, and the portable exe's splash screen.
+- Motion video export now follows the current theme (Warm Ivory by default) with serif point labels; the preview frame and tag in the export dialog follow the theme too.
+- README: every screenshot recaptured in Warm Ivory, and the 40-second tool tour replaced with the ivory cut.
+- Web app workflow turns GitHub Pages on by itself if it is off (fixes "Get Pages site failed").
+
 ## 2.0.1 (December 2026)
 - New logo: lime and cobalt links on a yellow pivot, in the app header, favicon, window, taskbar and exe icons, and the README.
 - Desktop app reads its files with `fs` inside `app.asar` (no `net.fetch(file://)`), with explicit content types.

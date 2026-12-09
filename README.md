@@ -25,15 +25,15 @@
 ## See it in 40 seconds
 [![Machinery Lab Studio — 40-second tool tour](docs/media/tool-tour-poster.jpg)](docs/media/tool-tour-40s.mp4)
 
-Keyboard shortcuts, the 24-mechanism library, transparent video export, CSV and MATLAB export, the gear wizard, link stress, linkage check and the engineering report. Click the picture to play the video.
+Keyboard shortcuts, the 24-mechanism library, transparent video export, CSV and MATLAB export, the gear wizard, link stress, linkage check and the engineering report, all in the Warm Ivory theme. Click the picture to play the video.
 
 ## Download
 
 | | |
 |---|---|
-| **Windows installer** | `Machinery-Lab-Studio-Setup-2.0.1.exe` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
-| **Windows, no install** | `Machinery-Lab-Studio-2.0.1-win-x64.zip` — unzip and run `Machinery Lab Studio.exe` (starts instantly) |
-| **Windows portable** | `Machinery-Lab-Studio-2.0.1-portable.exe` — a single file; it unpacks itself for a few seconds on each start |
+| **Windows installer** | `Machinery-Lab-Studio-Setup-2.0.2.exe` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
+| **Windows, no install** | `Machinery-Lab-Studio-2.0.2-win-x64.zip` — unzip and run `Machinery Lab Studio.exe` (starts instantly) |
+| **Windows portable** | `Machinery-Lab-Studio-2.0.2-portable.exe` — a single file; it unpacks itself for a few seconds on each start |
 | **macOS / Linux** | `.dmg` / `.AppImage` from [Releases](https://github.com/engalikfu-lgtm/machinery-lab-studio/releases/latest) |
 | **Web** | [engalikfu-lgtm.github.io/machinery-lab-studio](https://engalikfu-lgtm.github.io/machinery-lab-studio/) — runs in any modern browser |
 
@@ -79,7 +79,7 @@ Module, tooth counts, pressure angle, face width, bore and backlash. Make a pair
 <img src="docs/screenshots/library.png" alt="Learn library" width="900">
 
 ### Transparent motion videos
-Export the motion as a **VP9 WebM with an alpha channel** (or a PNG sequence), drawn in the Neo-Brutalist style, ready to drop onto slides or into a video editor.
+Export the motion as a **VP9 WebM with an alpha channel** (or a PNG sequence), drawn in the app's current theme (Warm Ivory by default), ready to drop onto slides or into a video editor.
 
 <img src="docs/screenshots/video-export.png" alt="Video export" width="900">
 
@@ -118,7 +118,7 @@ npm run dist:mac     # macOS .dmg
 npm run dist:linux   # Linux .AppImage
 ```
 
-Pushing a tag such as `v2.0.1` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds all three platforms on GitHub’s runners and attaches them to a Release. Pushing to `main` publishes the web version with GitHub Pages ([`pages.yml`](.github/workflows/pages.yml)) — enable it once under *Settings → Pages → Source: GitHub Actions*.
+Pushing a tag such as `v2.0.2` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds all three platforms on GitHub’s runners and attaches them to a Release. Pushing to `main` publishes the web version with GitHub Pages ([`pages.yml`](.github/workflows/pages.yml)) — enable it once under *Settings → Pages → Source: GitHub Actions*.
 
 ## Project structure
 
