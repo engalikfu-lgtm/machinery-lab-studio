@@ -22,6 +22,11 @@
 
 ---
 
+## See it in 40 seconds
+[![Machinery Lab Studio — 40-second tool tour](docs/media/tool-tour-poster.jpg)](docs/media/tool-tour-40s.mp4)
+
+Keyboard shortcuts, the 24-mechanism library, transparent video export, CSV and MATLAB export, the gear wizard, link stress, linkage check and the engineering report. Click the picture to play the video.
+
 ## Download
 
 | | |
