@@ -1,7 +1,7 @@
 // Machinery Lab Studio — desktop shell.
 // Serves the web app from a private app:// scheme (ES modules need a real origin), opens outside links
 // in the browser, and asks where to save every download.
-const { app, BrowserWindow, Menu, net, protocol, shell, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, protocol, shell, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -14,7 +14,9 @@ const MIME = {
 const APP_DIR = path.join(__dirname, '..', 'app');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
 
-if (!app.requestSingleInstanceLock()) app.quit();
+// A second launch only focuses the open window: quit before anything else runs (no second window).
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) app.quit();
 
 let win = null;
 function createWindow() {
@@ -96,7 +98,7 @@ function menu() {
 }
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(() => {
+if (gotLock) app.whenReady().then(() => {
   // Read files straight from disk (or from app.asar in a packaged build: Electron's fs reads inside it).
   // Avoids net.fetch(file://…), which is not reliable for paths inside an asar archive.
   protocol.handle('app', async (req) => {
