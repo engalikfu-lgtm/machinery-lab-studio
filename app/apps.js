@@ -376,7 +376,7 @@ const FUNCS = [
 
 // small safe expression parser: + − * / ^, unary minus, x, pi, e, functions
 export function parseExpr(src) {
-  const toks = src.replace(/\s+/g, '').match(/\d*\.?\d+(?:e[+-]?\d+)?|[a-z_][a-z0-9_]*|[()+\-*/^,]/gi);
+  const toks = src.replace(/\s+/g, '').match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-z_][a-z0-9_]*|[()+\-*/^,]/gi);
   if (!toks || toks.join('') !== src.replace(/\s+/g, '')) throw new Error('Unexpected character');
   let i = 0;
   const F = { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, log: Math.log, ln: Math.log, log10: Math.log10, sqrt: Math.sqrt, abs: Math.abs, asin: Math.asin, acos: Math.acos, atan: Math.atan };
@@ -386,6 +386,7 @@ export function parseExpr(src) {
     if (t === undefined) throw new Error('Unexpected end');
     if (t === '(') { const v = expr(); eat(')'); return v; }
     if (t === '-') { const v = pow(); return (x) => -v(x); }
+    if (t === '+') return pow();
     if (/^[\d.]/.test(t)) { const c = parseFloat(t); return () => c; }
     const n = t.toLowerCase();
     if (n === 'x') return (x) => x;
