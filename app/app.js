@@ -1700,7 +1700,7 @@ function openWelcome(hasSaved) {
   const d = el('div', { class: 'wel2', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Welcome to Machinery Lab' });
   const th = view.theme;
   const left = el('section', { class: 'w-hero' });
-  left.innerHTML = `<div class="w-k">Machinery Lab · Studio</div><h1>Design machines<br>that move.</h1><p>Draw a linkage, drive it, and see every velocity, force and stress, with the theory behind each mechanism.</p><canvas class="w-live" aria-label="Animated Jansen walking leg"></canvas><div class="w-cap">Jansen walking leg, solved live</div>`;
+  left.innerHTML = `<div class="w-k"><img class="w-kfu kfu-ivory" src="kfu-ivory.png" alt="King Faisal University"><img class="w-kfu kfu-brutal" src="kfu-brutal.png" alt="King Faisal University">Machinery Lab · Studio</div><h1>Design machines<br>that move.</h1><p>Draw a linkage, drive it, and see every velocity, force and stress, with the theory behind each mechanism.</p><canvas class="w-live" aria-label="Animated Jansen walking leg"></canvas><div class="w-cap">Jansen walking leg, solved live</div>`;
   const right = el('section', { class: 'w-main' });
   const row = (icon, ttl, text, key, fn, primary) => {
     const b = el('button', { class: 'w-row' + (primary ? ' pri' : '') });
@@ -1742,7 +1742,10 @@ function openWelcome(hasSaved) {
   const x = el('button', { class: 'w-x', 'aria-label': 'Close', title: 'Close (Esc)' }, '✕');
   x.addEventListener('click', close);
   foot.append(pick, el('label', { class: 'w-chk' }, cb, 'Show at startup'));
-  right.append(foot);
+  // credits: where it was made
+  const credits = el('div', { class: 'w-credits' });
+  credits.innerHTML = 'Developed at <b>King Faisal University</b><br>Mechanical Engineering Department · Class of 2024';
+  right.append(foot, credits);
   d.append(left, right, x);
   back.append(d);
   back.addEventListener('pointerdown', (e) => { if (e.target === back) close(); });
