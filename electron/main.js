@@ -27,8 +27,8 @@ function createWindow() {
   win.once('ready-to-show', () => win.show());
   win.loadURL('app://mlab/index.html');
   if (process.env.MLAB_SMOKE) smoke(win, process.env.MLAB_SMOKE);
-  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^(https?|mailto):/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) { e.preventDefault(); if (/^(https?|mailto):/.test(url)) shell.openExternal(url); } });
   win.webContents.session.on('will-download', (_e, item) => {
     if (process.env.MLAB_SMOKE) { item.setSavePath(path.join(process.env.MLAB_SMOKE, item.getFilename())); return; }
     item.setSaveDialogOptions({ title: 'Save from Machinery Lab Studio', defaultPath: path.join(app.getPath('documents'), item.getFilename()) });

@@ -1744,7 +1744,7 @@ function openWelcome(hasSaved) {
   foot.append(pick, el('label', { class: 'w-chk' }, cb, 'Show at startup'));
   // credits: where it was made
   const credits = el('div', { class: 'w-credits' });
-  credits.innerHTML = 'Developed at <b>King Faisal University</b><br>Mechanical Engineering Department · Class of 2024';
+  credits.innerHTML = 'Developed at <b>King Faisal University</b><br>Mechanical Engineering Department · Class of 2024<br>Support: <a href="mailto:224035612@student.kfu.edu.sa?subject=Machinery%20Lab%20Studio" target="_blank" rel="noopener">224035612@student.kfu.edu.sa</a>';
   right.append(foot, credits);
   d.append(left, right, x);
   back.append(d);
