@@ -6,6 +6,12 @@
 - **Report → LaTeX**: a .zip with `report.tex` (every equation as editable LaTeX), the figures as PNG and a README. Compiles with pdfLaTeX or on Overleaf.
 - README: shorter, with one feature sheet instead of separate screenshots.
 - Tests: LaTeX escaping, zip validity and a real pdfLaTeX compile when available.
+- Fix: Ctrl+S now saves the project while typing in a field (the name box, an inspector value), instead of opening the browser's "Save page" dialog; the edit is committed first.
+- Fix: with Loop off, Play at the end of the timeline starts again from the beginning instead of doing nothing.
+- Fix: function generator accepts numbers like `2.` and a leading `+` (e.g. `x^2.`, `+x`).
+- Fix (desktop): launching the app a second time only focuses the open window, without starting a second one.
+- Fix (`npm run serve`): the local server no longer serves files from sibling folders whose name starts with `app`.
+- Tests: expression parser.
 
 ## 2.0.2 (December 2026)
 
