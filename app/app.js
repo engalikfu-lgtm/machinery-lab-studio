@@ -1491,6 +1491,8 @@ function play(on = !S.playing) {
   cancelAnimationFrame(playRAF);
   if (!on) return;
   playLast = performance.now();
+  // with loop off, Play at the last frame starts again from the beginning instead of doing nothing
+  if (!S.loop && S.frame >= S.sim.frames.length - 1) setFrame(0);
   playT = S.sim.frames[S.frame].t;
   const fr = S.sim.frames, T = fr[fr.length - 1].t;
   const step = (now) => {
@@ -2632,13 +2634,20 @@ $('#bInsExp').addEventListener('click', () => setPanels($('#app').classList.cont
 const KEYS = { l: 'link', t: 'plate', g: 'ground', s: 'slider', p: 'cpoint', m: 'motor', c: 'linear', k: 'spring', j: 'merge', d: 'measure', v: 'select' };
 document.addEventListener('keydown', (e) => {
   const tag = (e.target.tagName || '').toLowerCase();
+  // Ctrl+S saves the project from anywhere, even while typing in a field (instead of the browser's "Save page" dialog).
+  // Blur first so a pending edit (e.g. the project name) is committed before saving.
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's' && !document.querySelector('.dlg-back')) {
+    e.preventDefault();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') e.target.blur();
+    saveProject(false);
+    return;
+  }
   if (tag === 'input' || tag === 'select' || tag === 'textarea' || document.querySelector('.dlg-back')) return;
   if (flow.open) { if (e.key === 'Escape') hideFlow(); return; }
   if (!$('#reportView').hidden) { if (e.key === 'Escape') closeReport(); return; }
   const k = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
-  if ((e.ctrlKey || e.metaKey) && k === 's') { e.preventDefault(); saveProject(false); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Escape') { closePops(); $('#mm').innerHTML = ''; if (S.tool !== 'select' && (S.toolState.a || S.toolState.pts || S.toolState.p || S.toolState.link)) { setTool(S.tool); } else if (S.tool !== 'select') setTool('select'); else select(null); return; }
   if (e.key === 'Enter' && S.tool === 'plate') { finishPlate(); return; }
