@@ -1,7 +1,7 @@
 // Machinery Lab Studio — desktop shell.
 // Serves the web app from a private app:// scheme (ES modules need a real origin), opens outside links
 // in the browser, and asks where to save every download.
-const { app, BrowserWindow, Menu, net, protocol, shell, dialog } = require('electron');
+const { app, BrowserWindow, Menu, net, protocol, shell, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -22,7 +22,7 @@ function createWindow() {
     width: 1440, height: 900, minWidth: 980, minHeight: 640,
     title: 'Machinery Lab Studio', backgroundColor: '#EAE2D2', show: false,
     icon: path.join(APP_DIR, 'icon.png'),
-    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false },
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: path.join(__dirname, 'preload.js') },
   });
   win.once('ready-to-show', () => win.show());
   win.loadURL('app://mlab/index.html');
@@ -34,6 +34,22 @@ function createWindow() {
     item.setSaveDialogOptions({ title: 'Save from Machinery Lab Studio', defaultPath: path.join(app.getPath('documents'), item.getFilename()) });
   });
 }
+
+// Report → PDF: Chromium's own print engine, honouring the page's @media print rules (A4, report only).
+ipcMain.handle('mlab:save-pdf', async (e, name) => {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  const pdf = await e.sender.printToPDF({ pageSize: 'A4', printBackground: true, preferCSSPageSize: true });
+  const safe = String(name).replace(/[\\/:*?"<>|]+/g, '').slice(0, 120) || 'report.pdf';
+  let file;
+  if (process.env.MLAB_SMOKE) file = path.join(process.env.MLAB_SMOKE, safe);
+  else {
+    const r = await dialog.showSaveDialog(w, { title: 'Save report as PDF', defaultPath: path.join(app.getPath('documents'), safe), filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+    if (r.canceled || !r.filePath) return null;
+    file = r.filePath;
+  }
+  fs.writeFileSync(file, pdf);
+  return file;
+});
 
 // npm run smoke: load the app, open an example and its report, save screenshots, report console errors
 function smoke(w, outDir) {
@@ -52,9 +68,14 @@ function smoke(w, outDir) {
     // in-app downloads: the report's "Download report" button must produce a file
     await w.webContents.executeJavaScript("document.getElementById('rvPrint').click()");
     await wait(2500);
+    // the PDF and LaTeX exports must each produce a file too
+    await w.webContents.executeJavaScript("document.getElementById('rvPdf').click()");
+    await wait(3000);
+    await w.webContents.executeJavaScript("document.getElementById('rvTex').click()");
+    await wait(2500);
     const saved = fs.readdirSync(outDir).filter((f) => !f.endsWith('.png'));
     console.log(JSON.stringify({ katex, saved, errors }));
-    app.exit(errors.length || !saved.length ? 1 : 0);
+    app.exit(errors.length || !saved.some((f) => f.endsWith('.html')) || !saved.some((f) => f.endsWith('.pdf')) || !saved.some((f) => f.endsWith('.zip')) ? 1 : 0);
   });
 }
 

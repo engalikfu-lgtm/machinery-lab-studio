@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Report → PDF**: the desktop app saves an A4 PDF directly; browsers open the print dialog (Save as PDF). Cleaner print layout: white page, no blank gaps between sections.
+- **Report → LaTeX**: a .zip with `report.tex` (every equation as editable LaTeX), the figures as PNG and a README. Compiles with pdfLaTeX or on Overleaf.
+- README: shorter, with one feature sheet instead of separate screenshots.
+- Tests: LaTeX escaping, zip validity and a real pdfLaTeX compile when available.
+
 ## 2.0.2 (December 2026)
 
 One look across the app, the downloads and the GitHub page: Warm Ivory.

@@ -4,6 +4,7 @@ import { createView2D } from './view2d.js';
 import { createFlow } from './flow.js';
 import { alphaWebMSupported, encodeWebM, encodePNGZip } from './video.js';
 import { renderReport, reportTopic as topicOf } from './report.js';
+import { buildLatex, makeZip, latexBundleName, LATEX_README } from './latex.js';
 import { drawScene, fitCam, sceneBounds, gearBodies } from './draw2d.js';
 import { THEMES, themeColor } from './theme.js';
 import { createPlot, fmt, MATLAB_COLORS } from './plot.js';
@@ -2165,6 +2166,7 @@ async function openReport() {
   };
   doc.innerHTML = '<p class="rp-note">Compiling the report…</p>';
   const r = await renderReport(doc, ctx);
+  lastReport = r;
   $('#rvTitle').textContent = `${S.model.name || 'Mechanism'} · ${r.topic.title}`;
   $('#rvStats').textContent = `${r.equations} equations · ${r.figures} figures`;
   host.querySelector('.rv-scroll').scrollTop = 0;
@@ -2209,8 +2211,35 @@ function reportConclusions(t, c) {
 $('#rvBack').addEventListener('click', closeReport);
 $('#rvFlow').addEventListener('click', () => { closeReport(); showFlow(); });
 $('#rvPrint').addEventListener('click', exportReportHTML);
-// outside Claude the browser can print, so offer it next to the download
-if (STANDALONE) { const pb = el('button', { class: 'btn', id: 'rvPrintNow', title: 'Print or save as PDF' }, 'Print / PDF'); pb.addEventListener('click', () => window.print()); $('#rvPrint').before(pb); }
+$('#rvPdf').addEventListener('click', exportReportPDF);
+$('#rvTex').addEventListener('click', exportReportLatex);
+let lastReport = null;
+const reportBase = () => (S.model.name || 'mechanism').replace(/[^\w\- ]+/g, '').trim() || 'mechanism';
+// PDF: the desktop app writes an A4 PDF directly; a browser opens its print dialog (choose "Save as PDF");
+// inside Claude, where printing is blocked, the print-ready HTML is saved instead.
+async function exportReportPDF() {
+  const desk = window.mlabDesktop;
+  if (desk && desk.savePDF) {
+    try { const where = await desk.savePDF(`${reportBase()} report.pdf`); if (where) toast(`Saved ${where.split(/[\\/]/).pop()}`); }
+    catch (e) { console.warn(e); toast('Could not write the PDF'); }
+    return;
+  }
+  if (STANDALONE) { window.print(); return; }
+  toast('Printing is blocked here: saving the HTML report — open it and print to PDF');
+  exportReportHTML();
+}
+// LaTeX: report.tex with every equation as editable LaTeX, plus the figures as PNG, in one .zip (Overleaf-ready)
+async function exportReportLatex() {
+  if (!lastReport) return;
+  const live = [...$('#rpDoc').querySelectorAll('canvas.rp-draw, .rp-plot canvas')];
+  const pngs = await Promise.all(live.map((cv) => new Promise((res) => cv.toBlob((b) => b ? b.arrayBuffer().then((a) => res(new Uint8Array(a))) : res(null), 'image/png'))));
+  const caps = lastReport.data.figCaptions;
+  const figs = pngs.map((d, i) => d && { file: `figures/fig${i + 1}.png`, caption: caps[i] || '', data: d }).filter(Boolean);
+  const tex = buildLatex(lastReport.data, figs);
+  const files = [{ name: 'report.tex', data: tex }, ...figs.map((f) => ({ name: f.file, data: f.data })), { name: 'README.txt', data: LATEX_README(lastReport.data.title) }];
+  const zip = makeZip(files);
+  await saveFile(latexBundleName(lastReport.data.title), new Blob([zip], { type: 'application/zip' }));
+}
 // A self-contained, print-ready copy of the report (figures as images, equations as HTML + KaTeX styles).
 function exportReportHTML() {
   const doc = $('#rpDoc').cloneNode(true);

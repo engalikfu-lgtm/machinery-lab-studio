@@ -291,7 +291,7 @@ button,input,select{font:inherit;color:inherit}
 <footer id="st"><span class="dofb" id="stDof"><i></i><b>—</b></span><span id="stSolve"></span><span class="sp"></span><span id="stSel"></span><span class="m" id="stXY"></span><span>mm · N · s</span></footer>
 </div>
 <div id="flow" hidden></div>
-<div id="reportView" hidden><div class="rv-bar"><button class="btn" id="rvBack">← Workspace</button><button class="btn" id="rvFlow">Flow</button><div class="rv-t"><b id="rvTitle"></b><span id="rvStats"></span></div><button class="btn p" id="rvPrint" title="A self-contained HTML copy: open it in your browser and print or save as PDF">Download report</button></div><div class="rv-scroll"><article class="rp" id="rpDoc"></article></div></div>
+<div id="reportView" hidden><div class="rv-bar"><button class="btn" id="rvBack">← Workspace</button><button class="btn" id="rvFlow">Flow</button><div class="rv-t"><b id="rvTitle"></b><span id="rvStats"></span></div><button class="btn" id="rvTex" title="report.tex with editable equations, plus the figures — compiles on Overleaf or with pdfLaTeX">LaTeX</button><button class="btn" id="rvPrint" title="A self-contained HTML copy of the report">HTML</button><button class="btn p" id="rvPdf" title="Save the report as an A4 PDF">PDF</button></div><div class="rv-scroll"><article class="rp" id="rpDoc"></article></div></div>
 
 <style>
 .pop{position:fixed;z-index:50;min-width:220px;padding:4px;border-radius:var(--radius);background:var(--panel);border:var(--bw) solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.22)}
@@ -611,12 +611,15 @@ button,input,select{font:inherit;color:inherit}
 .rp-tex{display:block;font:13px var(--mono);white-space:pre-wrap;padding:4px 0}
 @media (max-width:760px){.rp{padding:28px 20px}.rp h1{font-size:28px}}
 @media print{
-  html,body{height:auto;overflow:visible;background:#fff}
+  @page{size:A4;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff!important}
   body>*:not(#reportView){display:none!important}
   #reportView{position:static!important;display:block!important;background:#fff}
   .rv-bar{display:none}.rv-scroll{overflow:visible;padding:0}
   .rp{box-shadow:none!important;border:0!important;max-width:none;padding:0}
-  .rp section,.rp-fig,.rp-eq{break-inside:avoid}
+  #reportView,.rv-scroll{background:#fff!important}
+  .rv-scroll{padding:15mm 15mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .rp-fig,.rp-eq,.rp-tbl,.rp-try{break-inside:avoid}.rp h2{break-after:avoid}
 }
 
 /* ---------- stress & linkage tools ---------- */
