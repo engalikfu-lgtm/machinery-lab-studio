@@ -26,7 +26,7 @@
     "vendor": "node scripts/vendor.mjs",
     "start": "npm run vendor && electron .",
     "serve": "npm run vendor && node scripts/serve.mjs",
-    "test": "node tests/engine.test.mjs && node tests/library.test.mjs && node tests/latex.test.mjs && node tests/campaign.mjs",
+    "test": "node tests/expr.test.mjs && node tests/engine.test.mjs && node tests/library.test.mjs && node tests/latex.test.mjs && node tests/campaign.mjs",
     "dist:win": "npm run vendor && electron-builder --win --x64",
     "dist:mac": "npm run vendor && electron-builder --mac",
     "dist:linux": "npm run vendor && electron-builder --linux",
